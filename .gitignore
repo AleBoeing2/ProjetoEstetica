@@ -1,0 +1,19 @@
+# Build
+target/
+build/
+node_modules/
+dist/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Segredos
+.env
+*.env
+!.env.example
+
+# Backups locais
+*.dump

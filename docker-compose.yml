@@ -1,0 +1,29 @@
+# Ambiente de DESENVOLVIMENTO: banco e servidor de e-mail falso.
+# Uso: docker compose up -d   (depois rode a aplicação pela IDE)
+services:
+  db:
+    image: postgres:18
+    container_name: estetica-db
+    environment:
+      POSTGRES_DB: estetica
+      POSTGRES_USER: estetica
+      POSTGRES_PASSWORD: estetica
+      TZ: UTC
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U estetica -d estetica"]
+      interval: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: estetica-mail
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # caixa de entrada web: http://localhost:8025
+
+volumes:
+  pgdata:
